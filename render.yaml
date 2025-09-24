@@ -1,0 +1,14 @@
+services:
+  - type: worker
+    name: telegram-group-bot
+    env: python
+    plan: free # Specify the free instance type
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python bot.py"
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false # This is a secret, so it's set in the dashboard, not committed to git
+      - key: DATABASE_URL
+        fromDatabase:
+          name: my-telegram-bot-db # IMPORTANT: Change this to the name of your Render PostgreSQL database
+          property: internalConnectionString
